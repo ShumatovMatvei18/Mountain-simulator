@@ -10,7 +10,8 @@
   --big: "Dela Gothic One", "Arial Black", sans-serif; --txt: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* два пальца — это круг и камера, а не увеличение страницы: листать можно, приближать нельзя */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: pan-x pan-y; } #view { touch-action: none; }
 html, body { height: 100%; overflow: hidden; background: #9cc4e2; color: var(--ink); font: 500 16px/1.4 var(--txt); overscroll-behavior: none; }
 body { position: fixed; inset: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }

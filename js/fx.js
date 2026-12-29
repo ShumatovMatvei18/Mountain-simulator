@@ -39,10 +39,15 @@ const Input = {
   init() {
     addEventListener('keydown', e => { if (e.target.closest?.('input,select')) return; const a = this.map[e.code]; if (a && Game.state === 'play') { e.preventDefault(); if (!this.k.has(a)) this.hit.add(a); this.k.add(a); } if (!e.repeat) Game.key(e); });
     addEventListener('keyup', e => { const a = this.map[e.code]; if (a) this.k.delete(a); }); addEventListener('blur', () => { this.k.clear(); this.btn = {}; Game.blur(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) Game.blur(); Snd.tab(document.hidden); });
-    const c = Gfx.canvas; let id = null, px = 0, py = 0; const pts = new Map(); let pd = 0;
+    this.noZoom(); const c = Gfx.canvas; let id = null, px = 0, py = 0; const pts = new Map(); let pd = 0;
     c.addEventListener('pointerdown', e => { this.setTouch(e.pointerType === 'touch'); pts.set(e.pointerId, [e.clientX, e.clientY]); if (id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } Game.pointer('down', e); try { c.setPointerCapture(e.pointerId); } catch (_) { } });
     c.addEventListener('pointermove', e => { if (pts.has(e.pointerId)) { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) this.wheel += (pd - d) * 2; pd = d; } } if (e.pointerId === id && pts.size < 2) { this.drag.x += e.clientX - px; this.drag.y += e.clientY - py; px = e.clientX; py = e.clientY; } Game.pointer('move', e); });
     const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pd = 0; if (e.pointerId === id) id = null; Game.pointer('up', e); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('wheel', e => { this.wheel += e.deltaY; e.preventDefault(); }, { passive: false }); c.addEventListener('contextmenu', e => e.preventDefault());
+  },
+  // браузер не должен приближать страницу; если всё-таки приблизил, возвращаем как было
+  noZoom() {
+    const no = e => { if (e.cancelable) e.preventDefault(); }, o = { passive: false }; for (const n of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(n, no, o); document.addEventListener('touchmove', e => { if (e.touches.length > 1) no(e); }, o); addEventListener('wheel', e => { if (e.ctrlKey) no(e); }, o); document.addEventListener('dblclick', no);
+    const v = window.visualViewport, m = document.querySelector('meta[name=viewport]'), base = m.content; let t = 0, n = 0; if (!v) return; const back = () => { clearTimeout(t); t = setTimeout(() => { if (v.scale > 1.01) { m.content = base + (++n % 2 ? ', interactive-widget=resizes-visual' : ''); scrollTo(0, 0); } }, 250); }; v.addEventListener('resize', back); document.addEventListener('touchend', back, { passive: true });
   },
   setTouch(t) { if (t !== this.touch) { this.touch = t; document.body.classList.toggle('touch', t); } },
   down(a) { return this.k.has(a) || !!this.btn[a]; }, was(a) { const h = this.hit.has(a); return h; },
