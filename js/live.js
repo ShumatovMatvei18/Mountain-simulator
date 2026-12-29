@@ -2,29 +2,36 @@
 // События из админской: включаются сразу у всех, кто играет. Плюс полёт, телепорт и бессмертие для самого админа
 const EVS = {
   // g — раздел панели; b — заголовок и подпись на экране; v — кто и что говорит
-  snow: { n: 'Снегопад', g: 'Погода', b: ['Снегопад!', 'Лопаты в сарае'], v: ['gora', 'a_snow'] },
-  bow: { n: 'Радуга', g: 'Погода', b: ['Радуга!', 'Трогать нельзя, смотреть можно'], v: ['gora', 'a_bow'] },
-  star: { n: 'Звездопад', g: 'Погода', b: ['Звездопад!', 'Загадывай желание'], v: ['gora', 'a_star'] },
-  sal: { n: 'Салют', g: 'Погода', b: ['Салют!', 'Повода нет, но красиво'], v: ['kom', 'a_sal'] },
-  night: { n: 'Звёздная ночь', g: 'Небо', sky: 3, b: ['Звёздная ночь', 'Тише, гора зевает'], v: ['gora', 'a_sky'] },
-  auro: { n: 'Северное сияние', g: 'Небо', sky: 3, b: ['Северное сияние', 'Небо включило подсветку'], v: ['gora', 'a_sky'] },
-  dusk: { n: 'Закат', g: 'Небо', sky: 2, b: ['Закат', 'Для романтики и сальто'], v: ['gora', 'a_sky'] },
-  pink: { n: 'Розовое небо', g: 'Небо', sky: 1, tint: [0xd8488e, 0xf79ac0, 0xffd9c4], b: ['Небо из зефира', 'Не облизывать'], v: ['gora', 'a_sky'] },
-  acid: { n: 'Зелёное небо', g: 'Небо', sky: 1, tint: [0x0f7a5a, 0x5fc46a, 0xe6f59a], b: ['Инопланетное небо', 'Гости уже летят'], v: ['gora', 'a_sky'] },
-  zina: { n: 'Все — тётя Зина', g: 'Веселье', b: ['Все стали тётей Зиной', 'Чай будет через пять минут'], v: ['gran', 'a_zina'] },
-  peng: { n: 'Дождь из пингвинов', g: 'Веселье', b: ['Дождь из пингвинов!', 'Местами крупный'], v: ['kom', 'a_peng'] },
-  grav: { n: 'Слабая гравитация', g: 'Веселье', b: ['Слабая гравитация', 'Держите шапки'], v: ['kom', 'a_grav'] },
-  bear: { n: 'Медведь за всеми', g: 'Веселье', b: ['Медведь бежит за тобой!', 'И за всеми остальными'], v: ['kom', 'a_bear'] },
-  yeti: { n: 'Обстрел снежками', g: 'Веселье', b: ['Йети открыл огонь!', 'Он на облаке и он меткий'], v: ['kom', 'a_yeti'] },
-  cow: { n: 'Бешеные коровы', g: 'Веселье', b: ['Коровы сошли с ума!', 'Молоко сегодня взбитое'], v: ['kom', 'a_cow'] },
-  msg: { n: 'Объявление', v: ['kom', 'a_msg'] },
+  snow: { n: _t('Снегопад'), g: _t('Погода'), b: [_t('Снегопад!'), _t('Лопаты в сарае')], v: ['gora', 'a_snow'] },
+  bow: { n: _t('Радуга'), g: _t('Погода'), b: [_t('Радуга!'), _t('Трогать нельзя, смотреть можно')], v: ['gora', 'a_bow'] },
+  star: { n: _t('Звездопад'), g: _t('Погода'), b: [_t('Звездопад!'), _t('Загадывай желание')], v: ['gora', 'a_star'] },
+  sal: { n: _t('Салют'), g: _t('Погода'), b: [_t('Салют!'), _t('Повода нет, но красиво')], v: ['kom', 'a_sal'] },
+  night: { n: _t('Звёздная ночь'), g: _t('Небо'), sky: 3, b: [_t('Звёздная ночь'), _t('Тише, гора зевает')], v: ['gora', 'a_sky'] },
+  auro: { n: _t('Северное сияние'), g: _t('Небо'), sky: 3, b: [_t('Северное сияние'), _t('Небо включило подсветку')], v: ['gora', 'a_sky'] },
+  dusk: { n: _t('Закат'), g: _t('Небо'), sky: 2, b: [_t('Закат'), _t('Для романтики и сальто')], v: ['gora', 'a_sky'] },
+  pink: { n: _t('Розовое небо'), g: _t('Небо'), sky: 1, tint: [0xd8488e, 0xf79ac0, 0xffd9c4], b: [_t('Небо из зефира'), _t('Не облизывать')], v: ['gora', 'a_sky'] },
+  acid: { n: _t('Зелёное небо'), g: _t('Небо'), sky: 1, tint: [0x0f7a5a, 0x5fc46a, 0xe6f59a], b: [_t('Инопланетное небо'), _t('Гости уже летят')], v: ['gora', 'a_sky'] },
+  zina: { n: _t('Все — тётя Зина'), g: _t('Веселье'), b: [_t('Все стали тётей Зиной'), _t('Чай будет через пять минут')], v: ['gran', 'a_zina'] },
+  peng: { n: _t('Дождь из пингвинов'), g: _t('Веселье'), b: [_t('Дождь из пингвинов!'), _t('Местами крупный')], v: ['kom', 'a_peng'] },
+  grav: { n: _t('Слабая гравитация'), g: _t('Веселье'), b: [_t('Слабая гравитация'), _t('Держите шапки')], v: ['kom', 'a_grav'] },
+  bear: { n: _t('Медведь за всеми'), g: _t('Веселье'), b: [_t('Медведь бежит за тобой!'), _t('И за всеми остальными')], v: ['kom', 'a_bear'] },
+  yeti: { n: _t('Обстрел снежками'), g: _t('Веселье'), b: [_t('Йети открыл огонь!'), _t('Он на облаке и он меткий')], v: ['kom', 'a_yeti'] },
+  cow: { n: _t('Бешеные коровы'), g: _t('Веселье'), b: [_t('Коровы сошли с ума!'), _t('Молоко сегодня взбитое')], v: ['kom', 'a_cow'] },
+  msg: { n: _t('Объявление'), v: ['kom', 'a_msg'] },
 };
 const T_a = v3(), T_b = v3(), Q_a = new Q4(), E_a = new THREE.Euler();
 
+const NO_ORD = { c: '', v: 0, f: 0, g: 0, u: 0 };
 const Live = {
-  ev: {}, seen: {}, q: [], me: { fly: 0, god: 0, v: 0 }, sv: {}, up: 0,
+  ev: {}, seen: {}, q: [], me: { fly: 0, god: 0, v: 0 }, sv: {}, pw: {}, up: 0,
+  // что админ включил именно этому игроку: облик, скорость, полёт, бессмертие
+  get ord() { const o = !Net.solo && Net.id && this.pw[Net.id]; return o && (!o.u || o.u > Date.now()) ? o : NO_ORD; },
+  orders(m) {
+    const o = this.ord, s = [o.c, o.v, o.f, o.g].join(), w = this.oo || NO_ORD; if (s === this.os) return; this.os = s; this.oo = o; if (o.f && !w.f && m) this.me.fly = 1; if (!o.f && w.f && !Admin.key) this.me.fly = 0;
+    const L = []; if (o.c && o.c !== w.c) L.push(_t('облик — {0}', CHARS[o.c].n)); if (o.v && o.v !== w.v) L.push(_t('скорость — {0}%', Math.round(o.v * 100))); if (o.f && !w.f) L.push(_t('полёт, кнопка «Полёт» внизу')); if (o.g && !w.g) L.push(_t('бессмертие')); if (L.length) Net.toast(_t('Подарок от админа: {0}', L.join(', '))); else if (w !== NO_ORD) Net.toast(o === NO_ORD ? _t('Админ вернул тебе всё как было') : _t('Админ кое-что у тебя отключил'));
+  },
   // множитель скорости: свой у админа, иначе общий на сервере
-  get k() { return this.me.v || !Net.solo && this.sv[Net.srv] || 1; },
+  get k() { return this.me.v || this.ord.v || !Net.solo && this.sv[Net.srv] || 1; },
   on(k) { const e = this.ev[k]; return !!e && (!e.u || e.u > Date.now()); },
   left(k) { const e = this.ev[k]; return e && e.u ? Math.max(0, e.u - Date.now()) / 1000 : Infinity; },
 
@@ -35,7 +42,7 @@ const Live = {
   parse(b) { try { const o = JSON.parse(b); return o && typeof o === 'object' ? o : {}; } catch (_) { return {}; } },
   check() {
     const o = this.parse(this.raw), e = {}; for (const k in o.ev || {}) if (EVS[k] && o.ev[k]) e[k] = { u: +o.ev[k].u || 0, a: +o.ev[k].a || 0, t: String(o.ev[k].t || '').slice(0, 140) };
-    const v = {}, was = this.sv[Net.srv] || 1; for (const q of SERVERS) { const x = o.v && +o.v[q.id]; if (x >= .5 && x <= 3 && q.id !== 'solo') v[q.id] = x; } this.sv = v; const now = v[Net.srv] || 1; if (now !== was && !Net.solo) Net.toast(now === 1 ? 'Скорость на сервере снова обычная' : `Скорость на сервере: ${Math.round(now * 100)}%. Рекорды пока не считаются`); this.set(e);
+    const v = {}, was = this.sv[Net.srv] || 1; for (const q of SERVERS) { const x = o.v && +o.v[q.id]; if (x >= .5 && x <= 3 && q.id !== 'solo') v[q.id] = x; } this.sv = v; const p = {}; for (const k in o.p || {}) { const q = o.p[k], x = q && +q.v; if (q && typeof q === 'object') p[k] = { c: typeof q.c === 'string' && Object.hasOwn(CHARS, q.c) ? q.c : '', v: x >= .5 && x <= 3 ? x : 0, f: q.f ? 1 : 0, g: q.g ? 1 : 0, u: +q.u || 0 }; } this.pw = p; const now = v[Net.srv] || 1; if (now !== was && !Net.solo) Net.toast(now === 1 ? _t('Скорость на сервере снова обычная') : _t('Скорость на сервере: {0}%. Рекорды пока не считаются', Math.round(now * 100))); this.set(e);
   },
   crew() { Crew.set(this.parse(this.rawS).sp); },
   store(d, b) { return FB.ref('live/' + d).set(b); },
@@ -43,9 +50,9 @@ const Live = {
 
   // ── Каждый кадр ──
   frame(dt) {
-    const m = Game.mode, S = Game.scene, st = Game.state, play = m && (st === 'play' || st === 'over') ? m : null, menu = !m && S && S.on; if (st === 'load') { this.wt = 1.6; return; }
+    const m = Game.mode, S = Game.scene, st = Game.state, play = m && (st === 'play' || st === 'over') ? m : null, menu = !m && (S && S.on || st === 'menu'); if (st === 'load') { this.wt = 1.6; return; } this.orders(play);
     for (const k in EVS) if (this.on(k) && this.seen[k] !== this.ev[k].a && !this.q.includes(k)) { this.seen[k] = this.ev[k].a; this.q.push(k); } this.shout(dt, play, menu, st);
-    const root = play ? play.root : menu ? S.root : null; if (root !== this.root) { if (this.root || !root) this.clear(); if (root) this.root = root; } if (!root || dt <= 0) return; this.dt = dt; this.t = (this.t || 0) + dt; this.P = play ? play.P : null;
+    const root = play ? play.root : menu && S ? S.root : null; if (root !== this.root) { if (this.root || !root) this.clear(); if (root) this.root = root; } if (!root || dt <= 0) return; this.dt = dt; this.t = (this.t || 0) + dt; this.P = play ? play.P : null;
     if (play) { const P = play.P, l = this.lp || (this.lp = P.clone()); T_a.subVectors(P, l).divideScalar(dt); if (T_a.length() < 110) (this.vb ||= v3()).lerp(T_a, 1 - Math.exp(-dt * 7)); l.copy(P); this.sky(play); }
     if (play && Game.role === 'para') Gfx.fx.flash = Math.max(0, Gfx.fx.flash - dt * 1.6); this.air(dt, play); if (play) { this.bodies('peng', dt, play); this.bodies('cow', dt, play); this.yeti(dt, play); this.bear(dt, play); } this.skins(play, menu ? S : null);
   },
@@ -100,8 +107,8 @@ const Live = {
   },
   // корова или пингвин задели игрока: весело и без травм
   nudge(m, b, cow) {
-    if (this.nt > this.t || m.state === 'afly') return; this.nt = this.t + (cow ? 2.2 : .8); if (!cow) { Snd.sfx('squeak'); FX.stars(T_b.copy(m.P).setY(m.P.y + 1.6), 6, 4); UI.pop(U.pick(['Пингвином по шапке', 'Осадки усилились', 'Извините, я падаю']), 'calm', m.P); return; }
-    Snd.sfx('moo'); Snd.sfx('boing'); UI.pop(U.pick(['Му-у!', 'Коровий трамплин', 'Рогатое такси']), 'good', m.P); if (Game.role === 'ski') { if (m.state === 'ski' && !m.air && !m.grind) { m.vy = Math.max(m.vy, 0) + 8; m.takeoff(true); m.P.y += .15; } } else if (Game.role === 'climb') { if (m.state === 'walk' && !m.carry) m.jumpAir(9); } else if (m.state === 'fly') { m.V.x += U.rand(-7, 7); m.V.z += U.rand(-7, 7); m.V.y = Math.max(m.V.y, -8); }
+    if (this.nt > this.t || m.state === 'afly') return; this.nt = this.t + (cow ? 2.2 : .8); if (!cow) { Snd.sfx('squeak'); FX.stars(T_b.copy(m.P).setY(m.P.y + 1.6), 6, 4); UI.pop(U.pick([_t('Пингвином по шапке'), _t('Осадки усилились'), _t('Извините, я падаю')]), 'calm', m.P); return; }
+    Snd.sfx('moo'); Snd.sfx('boing'); UI.pop(U.pick([_t('Му-у!'), _t('Коровий трамплин'), _t('Рогатое такси')]), 'good', m.P); if (Game.role === 'ski') { if (m.state === 'ski' && !m.air && !m.grind) { m.vy = Math.max(m.vy, 0) + 8; m.takeoff(true); m.P.y += .15; } } else if (Game.role === 'climb') { if (m.state === 'walk' && !m.carry) m.jumpAir(9); } else if (m.state === 'fly') { m.V.x += U.rand(-7, 7); m.V.z += U.rand(-7, 7); m.V.y = Math.max(m.V.y, -8); }
   },
 
   // ── Йети на облаке кидает снежки ──
@@ -113,7 +120,7 @@ const Live = {
     Beast.yeti_(R, this.t, { wind: y.wd, throw: y.th, talk: .3 + .3 * Math.sin(this.t * 9) }); R.q.setFromAxisAngle(UP, Math.atan2(dx, dz)); R.pos.copy(y.p); R.update(); R.scarf.visible = false; y.c.position.copy(y.p); y.c.scale.setScalar(1 + .03 * Math.sin(this.t * 2.3)); y.c.rotation.y = Math.atan2(dx, dz);
     for (const q of y.L.slice()) { q.t += dt; q.v.y -= 9.8 * dt; q.p.addScaledVector(q.v, dt); q.b.position.copy(q.p); q.b.rotation.x += dt * 9; const c = T_a.copy(P); if (Game.role !== 'para') c.y += .9; const hit = q.t > .2 && c.distanceTo(q.p) < 1.25 && m.state !== 'afly' && m.state !== 'talk'; if (hit || q.t > 3 || q.p.y < m.W.h(q.p.x, q.p.z) + .2) { FX.poof(q.p, 14, 4, .5); FX.chunks(q.p, 7, 5, .12); q.b.removeFromParent(); y.L.splice(y.L.indexOf(q), 1); Snd.sfx('splat', { v: hit ? 1 : .25 }); if (hit) this.ball(m, q); } }
   },
-  ball(m, q) { const r = Game.role; if (this.bt > this.t) return; this.bt = this.t + .9; Gfx.fx.flash = Math.max(Gfx.fx.flash, .4); UI.pop(U.pick(['Снежок!', 'В яблочко!', 'Холодно!', 'За шиворот!']), 'bad', m.P); if (Math.random() < .4) Snd.say('yeti', 'hit', { prio: 1 }); if (this.me.god) return; if (r === 'ski') { if (m.state === 'ski' && m.inv <= 0) { m.hurt(2); m.V.multiplyScalar(.9); m.yaw += U.rand(-.25, .25); } } else if (r === 'climb') { m.sta = Math.max(8, m.sta - 9); if (m.state === 'walk' && m.hold < .5) { m.V.x += q.v.x * .25; m.V.z += q.v.z * .25; } } else if (m.state === 'fly') { m.V.x += q.v.x * .12; m.V.z += q.v.z * .12; if (m.open) m.wob = Math.max(m.wob || 0, .5); } },
+  ball(m, q) { const r = Game.role; if (this.bt > this.t) return; this.bt = this.t + .9; Gfx.fx.flash = Math.max(Gfx.fx.flash, .4); UI.pop(U.pick([_t('Снежок!'), _t('В яблочко!'), _t('Холодно!'), _t('За шиворот!')]), 'bad', m.P); if (Math.random() < .4) Snd.say('yeti', 'hit', { prio: 1 }); if (this.me.god) return; if (r === 'ski') { if (m.state === 'ski' && m.inv <= 0) { m.hurt(2); m.V.multiplyScalar(.9); m.yaw += U.rand(-.25, .25); } } else if (r === 'climb') { m.sta = Math.max(8, m.sta - 9); if (m.state === 'walk' && m.hold < .5) { m.V.x += q.v.x * .25; m.V.z += q.v.z * .25; } } else if (m.state === 'fly') { m.V.x += q.v.x * .12; m.V.z += q.v.z * .12; if (m.open) m.wob = Math.max(m.wob || 0, .5); } },
 
   // ── Медведь за каждым ──
   dropBear() { if (this.br) { this.br.R.dispose(); this.br = null; } this.brw = 1.5; },
@@ -123,27 +130,27 @@ const Live = {
     b.t += dt; const dx = P.x - b.p.x, dy = P.y - b.p.y, dz = P.z - b.p.z, d = Math.hypot(dx, dz), D3 = Math.hypot(d, dy), R = b.R; b.yaw = U.dampAng(b.yaw, Math.atan2(dx, dz), 8, dt); b.n -= dt; if (b.n < 0 && b.st === 'run') { b.n = U.rand(3.5, 6); Snd.say('bear', 'chase', { prio: 1 }); }
     const free = para ? m.state === 'fly' && !(m.rag > 0) : m.state === 'walk' || m.state === 'air', end = !on || b.t > (para ? 15 : 20) || (para ? m.state !== 'fly' : ['rescue', 'over', 'done', 'talk'].includes(m.state)); if (b.st === 'run' && end) { b.st = 'bye'; b.t2 = 0; }
     if (para) {
-      const v = this.vb || T_b.set(0, 0, 0); b.p.addScaledVector(v, dt); if (b.st === 'run') { const k = Math.max(.6, 6.5 - b.t * .25); b.p.x += dx / (D3 || 1) * k * dt; b.p.y += dy / (D3 || 1) * k * dt; b.p.z += dz / (D3 || 1) * k * dt; if (D3 < 2 && free && m.inv <= 0) { b.st = 'slap'; b.t2 = 0; Snd.sfx('slap'); const hp = m.hp; m.hp = 9; m.bump({ p: b.p }); m.hp = hp; m.st.hit--; UI.pop('Воздушная оплеуха', 'bad', P); } } else { b.t2 += dt; b.p.y -= 14 * dt * (1 + b.t2); b.p.addScaledVector(this.fwd(m, T_a), 11 * dt); if (b.t2 > 3) return this.dropBearIn(16); }
+      const v = this.vb || T_b.set(0, 0, 0); b.p.addScaledVector(v, dt); if (b.st === 'run') { const k = Math.max(.6, 6.5 - b.t * .25); b.p.x += dx / (D3 || 1) * k * dt; b.p.y += dy / (D3 || 1) * k * dt; b.p.z += dz / (D3 || 1) * k * dt; if (D3 < 2 && free && m.inv <= 0) { b.st = 'slap'; b.t2 = 0; Snd.sfx('slap'); const hp = m.hp; m.hp = 9; m.bump({ p: b.p }); m.hp = hp; m.st.hit--; UI.pop(_t('Воздушная оплеуха'), 'bad', P); } } else { b.t2 += dt; b.p.y -= 14 * dt * (1 + b.t2); b.p.addScaledVector(this.fwd(m, T_a), 11 * dt); if (b.t2 > 3) return this.dropBearIn(16); }
       Beast.bearRun(R, b.ph += dt * 13); R.pos.copy(b.p); R.pos.y -= .8; R.q.setFromEuler(E_a.set(.5 + .15 * Math.sin(this.t * 3), b.yaw, .3 * Math.sin(this.t * 2.2), 'YXZ')); R.update(); return;
     }
     if (b.st === 'run') { const v = Math.min(7.4, 4.3 + Math.max(0, d - 6) * .3) * (m.state === 'climb' ? .5 : 1); if (d > 1.4) { b.p.x += dx / d * v * dt; b.p.z += dz / d * v * dt; } b.ph += dt * (5 + v * .7); if (d < 1.9 && Math.abs(dy) < 2 && free && m.inv <= 0 && !this.me.god) { b.st = 'slap'; b.t2 = 0; } else if (d > 60) return this.dropBearIn(4); }
-    else { const o = b.t2; b.t2 += dt; if (b.st === 'slap' && o < .3 && b.t2 >= .3 && d < 3.4 && m.live && m.state !== 'afly') { Snd.sfx('slap'); Snd.sfx('roar', { v: .5 }); FX.stars(T_a.copy(P).setY(P.y + 1.5), 12, 6); if (m.knock(Math.sin(b.yaw) * 6.5, 6, Math.cos(b.yaw) * 6.5, 7, 'bear')) UI.pop('Медвежья оплеуха', 'bad', P); } if (b.st === 'bye') { b.p.x -= Math.sin(b.yaw) * 5 * dt; b.p.z -= Math.cos(b.yaw) * 5 * dt; b.ph += dt * 9; } if (b.t2 > 2.4) { FX.poof(b.p, 20, 5, .8); return this.dropBearIn(12); } }
+    else { const o = b.t2; b.t2 += dt; if (b.st === 'slap' && o < .3 && b.t2 >= .3 && d < 3.4 && m.live && m.state !== 'afly') { Snd.sfx('slap'); Snd.sfx('roar', { v: .5 }); FX.stars(T_a.copy(P).setY(P.y + 1.5), 12, 6); if (m.knock(Math.sin(b.yaw) * 6.5, 6, Math.cos(b.yaw) * 6.5, 7, 'bear')) UI.pop(_t('Медвежья оплеуха'), 'bad', P); } if (b.st === 'bye') { b.p.x -= Math.sin(b.yaw) * 5 * dt; b.p.z -= Math.cos(b.yaw) * 5 * dt; b.ph += dt * 9; } if (b.t2 > 2.4) { FX.poof(b.p, 20, 5, .8); return this.dropBearIn(12); } }
     const h = m.W.h(b.p.x, b.p.z); b.p.y = h > b.p.y ? U.damp(b.p.y, h, 14, dt) : Math.max(h, b.p.y - 14 * dt); m.W.n(b.p.x, b.p.z, Tn); if (b.st === 'slap') Beast.bearStand(R, this.t, { up: U.smooth(0, .24, b.t2) * U.smooth(2.2, 1.9, b.t2), slap: Math.sin(U.clamp(b.t2 / .6) * Math.PI), roar: 1 }); else { Beast.bearRun(R, b.ph); if (Math.random() < .4) FX.p.emit(b.p.x, b.p.y + .2, b.p.z, U.rand(-1, 1), U.rand(1, 2), U.rand(-1, 1), { life: .6, s0: .2, s1: .8, a: .5, g: 4, c: P.y > 58 ? undefined : FX.c.brown }); } R.pos.copy(b.p); orient(R.q, b.yaw + (b.st === 'bye' ? Math.PI : 0), Tn, .8); R.update();
   },
   dropBearIn(t) { this.dropBear(); this.brw = t; },
 
   // ── Все — тётя Зина ──
   skins(m, S) {
-    const z = this.on('zina'), h = m && (m.doll || m.D); if (h) { const c = this.me.c || (z ? 'granny' : ''); if (Suit.wear(h, c, () => MyFace.apply(h, Game.role))) { FX.poof(h.center, 16, 4, .5); if (m.scarf) m.scarf.mesh.visible = true; } if (h.rig) Suit.step(h, this.dt, Game.role, m.scarf); } else if (S && S.C) for (const [D, r] of [[S.C, 'climb'], [S.K, 'ski'], [S.Z, 'para']]) if (D) Suit.wear(D, z ? 'granny' : '', () => MyFace.apply(D, r));
+    const z = this.on('zina'), h = m && (m.doll || m.D); if (h) { const c = this.me.c || this.ord.c || (z ? 'granny' : ''); if (Suit.wear(h, c, () => MyFace.apply(h, Game.role))) { FX.poof(h.center, 16, 4, .5); if (m.scarf) m.scarf.mesh.visible = true; } if (h.rig) Suit.step(h, this.dt, Game.role, m.scarf); } else if (S && S.C) for (const [D, r] of [[S.C, 'climb'], [S.K, 'ski'], [S.Z, 'para']]) if (D) Suit.wear(D, z ? 'granny' : '', () => MyFace.apply(D, r));
   },
 
   // ── Перед шагом мира: гравитация и бессмертие ──
   step(m, dt) {
     const r = Game.role; if (this.k !== 1) m.cheat = 1; if (this.on('grav')) { if (r === 'climb' && m.state === 'air' && !m.glide) m.V.y += 10.5 * dt; else if (r === 'para' && m.state === 'fly' && !(m.rag > 0) && m.V.y < 0) m.P.y -= m.V.y * dt * .4; }
-    if (this.me.fly && m.state !== 'afly' && this.can(m)) this.fly1(m); if (!this.me.fly && m.state === 'afly') this.fly0(m); if (this.me.god) { m.cheat = 1; if (r === 'ski') { m.bones = 206; m.inv = Math.max(m.inv, .5); } else { m.hp = m.hpMax || 5; m.inv = Math.max(m.inv, .5); if (r === 'climb') m.sta = 100; } }
+    if (this.me.fly && m.state !== 'afly' && this.can(m)) this.fly1(m); if (!this.me.fly && m.state === 'afly') this.fly0(m); if (this.me.god || this.ord.g) { m.cheat = 1; if (r === 'ski') { m.bones = 206; m.inv = Math.max(m.inv, .5); } else { m.hp = m.hpMax || 5; m.inv = Math.max(m.inv, .5); if (r === 'climb') m.sta = 100; } }
   },
   can: m => (Game.role === 'ski' ? m.state === 'ski' && m.state2 !== 'fin' && !m.jp && !m.autoStop : Game.role === 'climb' ? ['walk', 'climb', 'air'].includes(m.state) && !m.carry : m.state === 'fly' && !(m.rag > 0) && !m.over),
-  fly1(m) { const r = Game.role; m.cheat = 1; this.pit = 0; { const q = r === 'para' ? 0 : Math.min(1, 40 / Math.max(1, Math.hypot(m.V.x, m.V.z))); this.fv = v3(m.V.x * q, r === 'para' ? 0 : 16, m.V.z * q); this.gr = m.W.h(m.P.x, m.P.z); this.fa = Math.max(.6, m.P.y - this.gr); this.ft = this.dn = 0; } if (r === 'ski') { m.grind = null; m.air = 0; m.tr.forEach(t => t.cut()); m.rotX = m.rotY = 0; m.sw = false; m.lean = m.tuck = m.plow = 0; } else if (r === 'climb') { m.axes(false); m.glide = 0; m.D.groundFeet = 0; m.V.set(0, 0, 0); } else { if (m.open) m.fold(); m.rx = m.ry = 0; m.dive = m.brake = m.bank = 0; } m.state = 'afly'; m.stT = 0; Snd.sfx('whistle'); UI.banner('Режим полёта', Input.touch ? (r === 'para' ? 'Круг — лететь, кнопки сбоку — выше и ниже' : 'Кнопки сбоку — выше и ниже. Опустись до земли, и снова на ногах') : r === 'para' ? 'Стрелки — лететь, Пробел — выше, Shift — вниз' : 'Пробел — выше, Shift — вниз. Опустись до земли, и снова на ногах'); },
+  fly1(m) { const r = Game.role; m.cheat = 1; this.pit = 0; { const q = r === 'para' ? 0 : Math.min(1, 40 / Math.max(1, Math.hypot(m.V.x, m.V.z))); this.fv = v3(m.V.x * q, r === 'para' ? 0 : 16, m.V.z * q); this.gr = m.W.h(m.P.x, m.P.z); this.fa = Math.max(.6, m.P.y - this.gr); this.ft = this.dn = 0; } if (r === 'ski') { m.grind = null; m.air = 0; m.tr.forEach(t => t.cut()); m.rotX = m.rotY = 0; m.sw = false; m.lean = m.tuck = m.plow = 0; } else if (r === 'climb') { m.axes(false); m.glide = 0; m.D.groundFeet = 0; m.V.set(0, 0, 0); } else { if (m.open) m.fold(); m.rx = m.ry = 0; m.dive = m.brake = m.bank = 0; } m.state = 'afly'; m.stT = 0; Snd.sfx('whistle'); UI.banner(_t('Режим полёта'), Input.touch ? (r === 'para' ? _t('Круг — лететь, кнопки сбоку — выше и ниже') : _t('Кнопки сбоку — выше и ниже. Опустись до земли, и снова на ногах')) : r === 'para' ? _t('Стрелки — лететь, Пробел — выше, Shift — вниз') : _t('Пробел — выше, Shift — вниз. Опустись до земли, и снова на ногах')); },
   fly0(m) { const r = Game.role; if (r === 'ski') { m.state = 'ski'; m.vy = 0; m.yaw = U.clamp(m.yaw, -1.2, 1.2); m.inv = 1.5; m.takeoff(false); } else if (r === 'climb') { m.jumpAir(0); m.inv = 1.5; } else { m.set('fly'); m.stT = 5; m.dp = m.P.clone(); m.inv = 1.5; m.V.y = -4; } },
   st(m, dt) { // шаг полёта, одинаковый во всех режимах
     const r = Game.role, P = m.P, V = m.V, W = m.W, I = Input, s = r === 'ski' ? -1 : 1, F = this.fv, up = (I.down('jump') || this.up > 0 ? 1 : 0) - (I.down('hold') || this.up < 0 ? 1 : 0); m.yaw += I.x * 1.9 * dt * (r === 'ski' ? 1 : -1); const sp = (r === 'ski' ? 16 + (I.y > 0 ? 18 : 30) * I.y : I.y > 0 ? I.y * 34 : I.y * 14) * this.k; F.x = U.damp(F.x, Math.sin(m.yaw) * sp, 3, dt); F.z = U.damp(F.z, s * Math.cos(m.yaw) * sp, 3, dt); F.y = U.damp(F.y, up > 0 ? 17 : up < 0 ? -55 : 0, up < 0 ? 10 : 6, dt); const o = T_b.copy(P); P.addScaledVector(F, dt);
@@ -157,10 +164,10 @@ const Live = {
   },
 
   // ── Телепорт ──
-  places() { const m = Game.mode, r = Game.role; if (!m) return []; if (r === 'ski') return [['Старт', 10], ...m.M.zones.slice(1).map(z => [z.name, z.s + 12]), ['Перед финишем', m.W.finish - 120]]; if (r === 'climb') return [['Старт', 0], ...FIRES.map(f => [f[2], f[1], f[0]]), ['Вершина', CLIMB.top - 9]]; const g = m.goal.y; return [['Верх', FLY.top + 60], ['Середина', (FLY.top + g) / 2], ['Над мишенью', g + 260]]; },
+  places() { const m = Game.mode, r = Game.role; if (!m) return []; if (r === 'ski') return [[_t('Старт'), 10], ...m.M.zones.slice(1).map(z => [z.name, z.s + 12]), [_t('Перед финишем'), m.W.finish - 120]]; if (r === 'climb') return [[_t('Старт'), 0], ...FIRES.map(f => [f[2], f[1], f[0]]), [_t('Вершина'), CLIMB.top - 9]]; const g = m.goal.y; return [[_t('Верх'), FLY.top + 60], [_t('Середина'), (FLY.top + g) / 2], [_t('Над мишенью'), g + 260]]; },
   span() { const m = Game.mode, r = Game.role; return !m ? null : r === 'ski' ? [8, m.W.finish - 60, -m.P.z] : r === 'climb' ? [0, CLIMB.top - 9, -m.P.z] : [m.goal.y + 200, FLY.top + 60, m.P.y]; },
   tp(q, x0, z0, ex) { // ex — точное место, а не точка пути
-    const m = Game.mode, r = Game.role; if (!m) return 'Сначала начни игру'; const ok = r === 'ski' ? ['ski', 'rag', 'ball', 'afly', 'intro'] : r === 'climb' ? ['walk', 'climb', 'air', 'rag', 'lie', 'afly'] : ['fly', 'afly', 'intro', 'rag']; if (!ok.includes(m.state) || m.state2 === 'fin' || m.over || m.autoStop) return 'Сейчас нельзя: подожди пару секунд'; const D = m.doll || m.D, P = m.P; m.cheat = 1; this.lp = null; this.dropYeti(); this.dropBearIn(3); if (this.me.fly && m.state === 'afly') m.state = r === 'climb' ? 'air' : r === 'ski' ? 'ski' : 'fly';
+    const m = Game.mode, r = Game.role; if (!m) return _t('Сначала начни игру'); const ok = r === 'ski' ? ['ski', 'rag', 'ball', 'afly', 'intro'] : r === 'climb' ? ['walk', 'climb', 'air', 'rag', 'lie', 'afly'] : ['fly', 'afly', 'intro', 'rag']; if (!ok.includes(m.state) || m.state2 === 'fin' || m.over || m.autoStop) return _t('Сейчас нельзя: подожди пару секунд'); const D = m.doll || m.D, P = m.P; m.cheat = 1; this.lp = null; this.dropYeti(); this.dropBearIn(3); if (this.me.fly && m.state === 'afly') m.state = r === 'climb' ? 'air' : r === 'ski' ? 'ski' : 'fly';
     if (r === 'ski') { if (m.ava) { m.avaClear(); m.ava = null; m.avaGap = null; Snd.loop('rumble', 0); } if (m.chase) { m.chase.all.forEach(e => e.rig.dispose()); m.chase = null; m.chGap = null; } m.ball.visible = false; m.jp = null; m.grind = null; m.bigJ = 0; m.sw = false; m.ents.forEach(e => e.dispose()); m.ents = []; m.planI = 0; P.set(ex ? U.clamp(x0, m.W.cx(q) - m.W.wd(q) + 1, m.W.cx(q) + m.W.wd(q) - 1) : m.W.cx(q) + m.W.safe(q), 0, -q); m.tr.forEach(t => t.cut()); m.getUp(9); D.limp = 0; m.dizzyT = 0; D.visible = true; m.place(0); D.snap(m.world); m.camMode = null; }
     else if (r === 'climb') { let x = x0 ?? CLIMB.cx(q); for (let i = 0; i < 6 && m.W.crackAt(x, q, 2.2); i++) q += 3; if (m.ava) m.ava = null; m.gust = null; m.wp = 0; P.set(x + (x0 != null && !ex ? 1.6 : 0), 0, -q); P.y = m.W.ground(P.x, P.z); m.V.set(0, 0, 0); m.rec = 0; D.limp = 0; D.visible = true; m.axes(false); m.set('walk'); m.inv = 2; m.yaw = Math.PI; m.cam.yaw = 0; m.place(0, 1); D.snap(m.world); m.cut = 1; }
     else { m.open = 0; m.ck = 0; m.can.visible = false; m.rag = 0; D.limp = 0; m.ents.forEach(e => e.dispose()); m.ents = []; const L = m.M.plan; m.planI = 0; while (m.planI < L.length && L[m.planI][0] > q) m.planI++; P.set(ex ? x0 : 0, q, ex ? z0 : -160); P.y = Math.max(q, m.W.h(P.x, P.z) + 120); m.V.set(0, -6, 12); m.yaw = 0; m.rx = m.ry = 0; m.set('fly'); m.stT = 2; m.said.low = 0; m.place(0); D.snap(null); m.lp = null; m.lsc = null; m.cut = 1; }

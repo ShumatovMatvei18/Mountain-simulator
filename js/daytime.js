@@ -2,10 +2,10 @@
 // Время суток: восход, полдень, закат, ночь или «меняется» (сутки идут прямо во время игры). Солнце в тёмных очках, луна в ночном колпаке
 const DAY = [
   // d — где светило относительно пути (z вперёд), y — высота; v — на какой высоте оно нарисовано, чтобы попадать в кадр; остальное как в Gfx.envs
-  { k: 'dawn', n: 'Восход', d: [-.27, .20, .94], v: .165, sunC: 0xffc48c, si: 3.9, top: 0x3f74c4, mid: 0x9fb4e4, hor: 0xffc9b0, hs: 0xb4c0f0, hg: 0xe2b9b0, hi: 2.15, cloud: .5 },
-  { k: 'noon', n: 'Полдень', d: [.34, .62, .70], v: .2, sunC: 0xfff0c8, si: 3.1, top: 0x0f56c4, mid: 0x4aa2f0, hor: 0xd6eeff, hs: 0xb4d6ff, hg: 0xd2d8c4, hi: 1.7, cloud: .2 },
-  { k: 'sunset', n: 'Закат', d: [.36, .15, .92], sunC: 0xffa04e, si: 3.7, top: 0x3f66a4, mid: 0xc6a3a4, hor: 0xffb884, hs: 0xb8b4d4, hg: 0xe2ae8c, hi: 1.9, cloud: .66 },
-  { k: 'night', n: 'Ночь', d: [-.30, .40, .86], v: .19, sunC: 0xd2e0ff, si: 2.3, top: 0x142849, mid: 0x2a4a70, hor: 0x58809e, hs: 0x93b0d2, hg: 0x7f95ae, hi: 1.4, cloud: .12 },
+  { k: 'dawn', n: _t('Восход'), d: [-.27, .20, .94], v: .165, sunC: 0xffc48c, si: 3.9, top: 0x3f74c4, mid: 0x9fb4e4, hor: 0xffc9b0, hs: 0xb4c0f0, hg: 0xe2b9b0, hi: 2.15, cloud: .5 },
+  { k: 'noon', n: _t('Полдень'), d: [.34, .62, .70], v: .2, sunC: 0xfff0c8, si: 3.1, top: 0x0f56c4, mid: 0x4aa2f0, hor: 0xd6eeff, hs: 0xb4d6ff, hg: 0xd2d8c4, hi: 1.7, cloud: .2 },
+  { k: 'sunset', n: _t('Закат'), d: [.36, .15, .92], sunC: 0xffa04e, si: 3.7, top: 0x3f66a4, mid: 0xc6a3a4, hor: 0xffb884, hs: 0xb8b4d4, hg: 0xe2ae8c, hi: 1.9, cloud: .66 },
+  { k: 'night', n: _t('Ночь'), d: [-.30, .40, .86], v: .19, sunC: 0xd2e0ff, si: 2.3, top: 0x142849, mid: 0x2a4a70, hor: 0x58809e, hs: 0x93b0d2, hg: 0x7f95ae, hi: 1.4, cloud: .12 },
 ];
 const Day = {
   on: 0, c1: new THREE.Color(), c2: new THREE.Color(), HOLD: 46, TURN: 16,

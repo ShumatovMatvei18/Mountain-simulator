@@ -12,7 +12,7 @@ class SkiEnt {
 class SkiGate extends SkiEnt {
   constructor(m, s, d, i) { super(m, s, d); this.i = i; this.w = 2.7; this.o = new THREE.Group(); const a = Math.atan(m.W.tan(s)); this.g = []; for (const S of [-1, 1]) { const g = mesh(Mdl.gate(i % 2 ? 0x2d6fae : 0xd8402b)), x = this.x + S * this.w; g.position.set(x, m.W.h(x, this.z) - .05, this.z); g.rotation.y = a * -1; this.o.add(g); this.g.push(g); } m.root.add(this.o); this.pz = m.P.z; }
   update(dt) {
-    const m = this.m, P = m.P; if (!this.done && this.pz > this.z && P.z <= this.z) { this.done = 1; const d = Math.abs(P.x - this.x); if (m.state === 'ski' && d < this.w + .2) { m.gates++; m.gateRun++; const n = m.gateRun; m.add(25 * Math.min(n, 6), n > 1 ? `Ворота ×${n}` : 'Ворота'); Snd.sfx('ding', { p: 1 + Math.min(n, 8) * .08 }); for (const g of this.g) FX.sparkle(T1.copy(g.position).setY(g.position.y + 1.6), i2c(this.i), 7); } else m.gateRun = 0; } this.pz = P.z;
+    const m = this.m, P = m.P; if (!this.done && this.pz > this.z && P.z <= this.z) { this.done = 1; const d = Math.abs(P.x - this.x); if (m.state === 'ski' && d < this.w + .2) { m.gates++; m.gateRun++; const n = m.gateRun; m.add(25 * Math.min(n, 6), n > 1 ? _t('Ворота ×{0}', n) : _t('Ворота')); Snd.sfx('ding', { p: 1 + Math.min(n, 8) * .08 }); for (const g of this.g) FX.sparkle(T1.copy(g.position).setY(g.position.y + 1.6), i2c(this.i), 7); } else m.gateRun = 0; } this.pz = P.z;
     if (m.state === 'ski') for (const g of this.g) if (!g.hit && Math.hypot(P.x - g.position.x, P.z - g.position.z) < .8 && P.y - g.position.y < 1.8) { g.hit = 1; m.bits.add(g, g.position.clone(), g.quaternion, v3(m.V.x * .5 + U.rand(-3, 3), 6, m.V.z * .7), v3(7, 2, 3), .3, { life: 4 }); Snd.sfx('tick'); }
   }
 }
@@ -23,7 +23,7 @@ class SkiPick extends SkiEnt {
   constructor(m, s, d, k) { super(m, s, d); this.k = k; this.o = mesh(k === 'mug' ? Mdl.mug() : Mdl.cheese(), { s: k === 'mug' ? 1.9 : .85 }); m.root.add(this.o); }
   update(dt) {
     this.t += dt; const m = this.m, o = this.o; o.position.set(this.x, this.y + 1.05 + Math.sin(this.t * 3) * .12, this.z); o.rotation.set(this.k === 'mug' ? 0 : 1.2, this.t * 2, 0); if (Math.random() < .12) FX.p.emit(this.x + U.rand(-.4, .4), this.y + 1.2 + U.rand(-.3, .4), this.z, 0, this.k === 'mug' ? .8 : .1, 0, this.k === 'mug' ? { life: 1, s0: .1, s1: .35, a: .3 } : { life: .5, s0: .14, s1: .03, cell: 2, c: FX.c.gold });
-    if (this.touch(1.5, 2.6)) { const p = T1.set(this.x, this.y + 1.1, this.z); if (this.k === 'mug') { const n = Math.min(25, 206 - m.bones); m.bones += n; UI.pop(n ? `+${n} костей. Какао!` : 'Какао! Просто вкусно', 'good', p); Snd.sfx('slurp'); FX.sparkle(p, FX.c.brown, 14); if (n) Snd.say('ski', 'cocoa', { prio: 1 }); } else { m.stats.cheese++; m.add(40, 'Сыр'); Snd.sfx('coin'); FX.sparkle(p, FX.c.gold, 16); } this.gone(); }
+    if (this.touch(1.5, 2.6)) { const p = T1.set(this.x, this.y + 1.1, this.z); if (this.k === 'mug') { const n = Math.min(25, 206 - m.bones); m.bones += n; UI.pop(n ? _t('+{0} костей. Какао!', n) : _t('Какао! Просто вкусно'), 'good', p); Snd.sfx('slurp'); FX.sparkle(p, FX.c.brown, 14); if (n) Snd.say('ski', 'cocoa', { prio: 1 }); } else { m.stats.cheese++; m.add(40, _t('Сыр')); Snd.sfx('coin'); FX.sparkle(p, FX.c.gold, 16); } this.gone(); }
   }
 }
 
@@ -40,7 +40,7 @@ class SkiPeng extends SkiEnt {
     const pn = m.state === 'ski' && near < 13 && m.P.z > this.z - 1; if (pn && this.mode !== 'conga') { Beast.pengFlap(R, this.t, 1); this.yaw = U.dampAng(this.yaw, Math.atan2(this.dx, this.dz), 6, dt); if (near < 6) { const S = this.dx > 0 ? -1 : 1; this.x += S * 1.5 * dt; this.y = W.h(this.x, this.z); R.p.body.y = .2 * Math.abs(Math.sin(this.t * 14)); } if (!this.eek) { this.eek = 1; if (Math.random() < .3) Snd.say('peng', 'fear', { prio: 0 }); } }
     W.n(this.x, this.z, Tn); orient(R.q, this.yaw, Tn, .4); R.pos.set(this.x, this.y, this.z); R.update(); this.hit();
   }
-  hit() { const m = this.m; if (this.touch(.95, 1.2) && m.inv <= 0) { const sp = Math.hypot(m.V.x, m.V.z); m.style = Math.max(0, m.style - 50); m.hurt(4); m.V.multiplyScalar(.93); this.bowl(sp); } else if (!this.nm && m.state === 'ski' && this.dist < 2.3 && m.P.z < this.z && this.mode !== 'fly') { this.nm = 1; if (!m.nmT || m.t - m.nmT > 2) { m.nmT = m.t; m.stats.near++; m.add(20, 'Впритирку'); } } }
+  hit() { const m = this.m; if (this.touch(.95, 1.2) && m.inv <= 0) { const sp = Math.hypot(m.V.x, m.V.z); m.style = Math.max(0, m.style - 50); m.hurt(4); m.V.multiplyScalar(.93); this.bowl(sp); } else if (!this.nm && m.state === 'ski' && this.dist < 2.3 && m.P.z < this.z && this.mode !== 'fly') { this.nm = 1; if (!m.nmT || m.t - m.nmT > 2) { m.nmT = m.t; m.stats.near++; m.add(20, _t('Впритирку')); } } }
   bowl(sp) { if (this.mode === 'fly') return; this.mode = 'fly'; this.fl = 0; this.ang = 0; const m = this.m, V = m.state === 'ball' ? m.ballV : m.V; this.y = Math.max(this.y, m.W.h(this.x, this.z)); this.v.set(V.x * .75 + U.rand(-4, 4), 6 + Math.min(sp, 25) * .2, V.z * .9 + U.rand(-3, 2)); this.w.set(U.rand(-1, 1), U.rand(-.4, .4), U.rand(-1, 1)).normalize(); FX.poof(T1.set(this.x, this.y + .5, this.z), 9, 4, .35); FX.p.burst(T1, 7, 3, { life: 1.4, s0: .06, s1: .05, cell: 1, g: 2.5, drag: 2, c: FX.c.grey, vr: 8 }); Snd.sfx('pin'); Snd.sfx('squeak', { p: U.rand(.9, 1.3) }); this.bowl = null; m.offend(1); }
 }
 // Пляж: шезлонг, зонтик, ведёрко
@@ -57,7 +57,7 @@ class SkiBeach extends SkiEnt {
 class SkiSnowman extends SkiEnt {
   constructor(m, s, d) { super(m, s, d); this.o = mesh(Mdl.snowman()); this.o.position.set(this.x, this.y - .08, this.z); this.o.rotation.y = U.rand(-.6, .6); m.root.add(this.o); }
   bowl() { const m = this.m, p = T1.set(this.x, this.y + 1, this.z); FX.poof(p, 26, 6, .8); FX.chunks(p, 16, 7, .22); Snd.sfx('burst', { v: .7 }); this.gone(); }
-  update() { const m = this.m; if (this.touch(1, 1.9)) { m.add(30, 'Снеговик против'); m.V.multiplyScalar(.9); if (Math.random() < .5) Snd.say('ski', 'snowman', { prio: 0 }); this.bowl(); } }
+  update() { const m = this.m; if (this.touch(1, 1.9)) { m.add(30, _t('Снеговик против')); m.V.multiplyScalar(.9); if (Math.random() < .5) Snd.say('ski', 'snowman', { prio: 0 }); this.bowl(); } }
 }
 
 // Новичок: едет плугом поперёк трассы и машет руками
@@ -84,7 +84,7 @@ class SkiCow extends SkiEnt {
   constructor(m, s, d) { super(m, s, d); this.rig = Beast.cow(m.root); this.rig.scale = 1.15; this.yaw = U.pick([-1.4, 1.5, 1.8, -1.7]); this.sq = 0; this.sv = 0; this.keep = 40; this.moo = 0; }
   update(dt) {
     this.t += dt; const m = this.m, R = this.rig, W = m.W; Beast.cowIdle(R, this.t, this.moo); this.moo = Math.max(0, this.moo - dt * .7); this.sv += (-this.sq * 260 - this.sv * 11) * dt; this.sq += this.sv * dt; W.n(this.x, this.z, Tn); orient(R.q, this.yaw, Tn, .7); R.pos.set(this.x, this.y, this.z); const k = U.clamp(1 + this.sq, .4, 1.6); R.s.body.set(1 / Math.sqrt(k), k, 1 / Math.sqrt(k)); R.update();
-    if (m.state !== 'ski' || this.dist > 2.1 || this.cd > this.t) return; const h = m.P.y - this.y; if (h < 3.3 && h > -1) { this.cd = this.t + 1.2; this.sv = -9; this.moo = 1; Snd.sfx('moo'); Snd.sfx('boing'); m.stats.cow++; m.vy = m.air && h > 1 ? 13.5 : 10.5; m.V.multiplyScalar(.96); if (!m.air) m.takeoff(false); m.P.y = Math.max(m.P.y, this.y + 1.7); m.airY = m.P.y; m.chain(100, 'Коровий батут'); if (Math.random() < .6) Snd.say('cow', 'bounce', { prio: 2 }); FX.stars(T1.set(this.x, this.y + 2, this.z), 8, 5); }
+    if (m.state !== 'ski' || this.dist > 2.1 || this.cd > this.t) return; const h = m.P.y - this.y; if (h < 3.3 && h > -1) { this.cd = this.t + 1.2; this.sv = -9; this.moo = 1; Snd.sfx('moo'); Snd.sfx('boing'); m.stats.cow++; m.vy = m.air && h > 1 ? 13.5 : 10.5; m.V.multiplyScalar(.96); if (!m.air) m.takeoff(false); m.P.y = Math.max(m.P.y, this.y + 1.7); m.airY = m.P.y; m.chain(100, _t('Коровий батут')); if (Math.random() < .6) Snd.say('cow', 'bounce', { prio: 2 }); FX.stars(T1.set(this.x, this.y + 2, this.z), 8, 5); }
   }
 }
 

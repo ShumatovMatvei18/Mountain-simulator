@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Mountain Simulator</title>
-<meta name="description" content="Смешная 3D-игра про гору на русском языке. Можно играть вместе на серверах, дружить по нику и соревноваться в таблице рекордов. Три роли и восемь карт, с инструктором или без. Парашютист прыгает с горы, крутит трюки в свободном падении, облетает птиц, самолёты, Санту и падающие звёзды. Лыжник едет до деревни, спускается по длинной чёрной трассе с лавинами, прыгает во фристайл-парке или летит с гигантского трамплина. Альпинист лезет на вершину с южной или с северной стороны. Полная озвучка, медведи, пингвины, бабушка Зина и тряпичная физика. Героям можно дать своё лицо: снять себя или выбрать фото. Работает с клавиатуры, мыши и на телефоне.">
+<meta name="description" content="A funny 3D mountain game with voices in English, Spanish and Russian. Climb, ski or skydive on eight maps, alone or with friends on shared servers, with or without an instructor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7fb4dc">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
-<canvas id="view" aria-label="Игровое поле"></canvas>
+<canvas id="view" aria-label="Game view" data-ta="Игровое поле"></canvas>
+<canvas id="flat" aria-hidden="true"></canvas>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-bone" viewBox="0 0 24 24"><path d="M6.6 3.2a3 3 0 0 0-2.9 3.9A3 3 0 0 0 5 12.6l1.6-.5 5.6 5.6-.5 1.6a3 3 0 0 0 5.6 1.3 3 3 0 0 0 3.6-3.6 3 3 0 0 0-1.3-5.6l-1.6.5-5.7-5.6.5-1.6a3 3 0 0 0-6.2-1.5Z"/></symbol>
@@ -49,63 +50,75 @@
 
   <section id="hud" hidden></section>
   <div id="touch" hidden></div>
+  <div id="flat-hud" hidden></div>
 
   <div id="live-msg" class="plate" role="status" hidden><p></p></div>
   <div id="net-msg" class="plate" role="status" hidden><p></p></div>
-  <div id="adm" hidden><button class="btn" id="adm-o">Админ</button><button class="btn" id="adm-f">Полёт</button><button class="btn" id="adm-u" aria-label="Выше">↑</button><button class="btn" id="adm-d" aria-label="Ниже">↓</button></div>
+  <div id="adm" hidden><button class="btn" id="adm-o" data-t="Админ">Admin</button><button class="btn" id="adm-f" data-t="Полёт">Fly</button><button class="btn" id="adm-u" aria-label="Up" data-ta="Выше">↑</button><button class="btn" id="adm-d" aria-label="Down" data-ta="Ниже">↓</button></div>
   <section id="menu" class="screen" hidden></section>
   <section id="panel" class="screen" hidden></section>
   <section id="load" class="screen">
     <div class="load-in">
       <h1 class="logo"><span>Mountain</span><span>Simulator</span></h1>
       <div class="bar"><i id="load-bar"></i></div>
-      <p id="load-msg">Будим гору. Осторожно.</p>
+      <p id="load-msg" data-t="Будим гору. Осторожно.">Waking the mountain. Carefully.</p>
     </div>
   </section>
 </div>
 
-<script src="lib/three.min.js"></script>
-<script src="lib/firebase-app-compat.js"></script>
-<script src="lib/firebase-auth-compat.js"></script>
-<script src="lib/firebase-database-compat.js"></script>
-<script src="js/config.js"></script>
-<script src="js/util.js"></script>
-<script src="js/gfx.js"></script>
-<script src="js/geo.js"></script>
-<script src="js/models.js"></script>
-<script src="js/doll.js"></script>
-<script src="js/fx.js"></script>
-<script src="js/beasts.js"></script>
-<script src="js/terrain-data.js"></script>
-<script src="js/lines.js"></script>
-<script src="js/sounds.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/maps.js"></script>
-<script src="js/ski-world.js"></script>
-<script src="js/ski-ents.js"></script>
-<script src="js/ski.js"></script>
-<script src="js/ski-more.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/daytime.js"></script>
-<script src="js/climb-world.js"></script>
-<script src="js/climb.js"></script>
-<script src="js/climb-ents.js"></script>
-<script src="js/climb-plan.js"></script>
-<script src="js/climb-north.js"></script>
-<script src="js/fly-models.js"></script>
-<script src="js/fly-world.js"></script>
-<script src="js/fly-ents.js"></script>
-<script src="js/fly.js"></script>
-<script src="js/dance.js"></script>
-<script src="js/face.js"></script>
-<script src="js/coach.js"></script>
-<script src="js/live.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/crew.js"></script>
-<script src="js/fb.js"></script>
-<script src="js/net.js"></script>
-<script src="js/ad.js"></script>
-<script src="js/main.js"></script>
+<script>
+// Если какой-то файл не загрузился, игра честно об этом говорит и даёт кнопку, а не висит на загрузке
+window.bootFail = function (m) {
+  if (window.MENU || document.getElementById('load-re')) return; var l; try { l = (JSON.parse(localStorage.getItem('mountain-simulator') || '{}').set || {}).lang; } catch (_) { }
+  var T = { ru: ['Игра не загрузилась. Проверь интернет.', 'Повторить попытку'], es: ['El juego no se ha cargado. Revisa la conexión.', 'Reintentar'], en: ['The game did not load. Check your connection.', 'Try again'] }[l] || ['The game did not load. Check your connection.', 'Try again'], p = document.getElementById('load-msg'), b = document.createElement('button');
+  p.removeAttribute('data-t'); p.textContent = T[0]; b.id = 'load-re'; b.className = 'btn go'; b.textContent = T[1]; b.onclick = function () { location.reload(); }; p.after(b); if (m) { var i = document.createElement('small'); i.textContent = String(m).slice(0, 160); b.after(i); }
+};
+addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') window.bootFail(e.target.getAttribute('src')); }, true);
+setTimeout(function () { window.bootFail(); }, 40000);
+</script>
+<script src="lib/firebase-app-compat.js?v=11"></script>
+<script src="lib/firebase-auth-compat.js?v=11"></script>
+<script src="lib/firebase-database-compat.js?v=11"></script>
+<script src="lib/three.min.js?v=11"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/lang.js?v=11"></script>
+<script src="js/util.js?v=11"></script>
+<script src="js/gfx.js?v=11"></script>
+<script src="js/geo.js?v=11"></script>
+<script src="js/models.js?v=11"></script>
+<script src="js/doll.js?v=11"></script>
+<script src="js/fx.js?v=11"></script>
+<script src="js/beasts.js?v=11"></script>
+<script src="js/terrain-data.js?v=11"></script>
+<script src="js/sounds.js?v=11"></script>
+<script src="js/audio.js?v=11"></script>
+<script src="js/ui.js?v=11"></script>
+<script src="js/maps.js?v=11"></script>
+<script src="js/ski-world.js?v=11"></script>
+<script src="js/ski-ents.js?v=11"></script>
+<script src="js/ski.js?v=11"></script>
+<script src="js/ski-more.js?v=11"></script>
+<script src="js/hero.js?v=11"></script>
+<script src="js/daytime.js?v=11"></script>
+<script src="js/climb-world.js?v=11"></script>
+<script src="js/climb.js?v=11"></script>
+<script src="js/climb-ents.js?v=11"></script>
+<script src="js/climb-plan.js?v=11"></script>
+<script src="js/climb-north.js?v=11"></script>
+<script src="js/fly-models.js?v=11"></script>
+<script src="js/fly-world.js?v=11"></script>
+<script src="js/fly-ents.js?v=11"></script>
+<script src="js/fly.js?v=11"></script>
+<script src="js/dance.js?v=11"></script>
+<script src="js/face.js?v=11"></script>
+<script src="js/coach.js?v=11"></script>
+<script src="js/live.js?v=11"></script>
+<script src="js/admin.js?v=11"></script>
+<script src="js/crew.js?v=11"></script>
+<script src="js/fb.js?v=11"></script>
+<script src="js/net.js?v=11"></script>
+<script src="js/ad.js?v=11"></script>
+<script src="js/flat.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

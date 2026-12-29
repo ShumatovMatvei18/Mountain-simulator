@@ -37,7 +37,7 @@ const Input = {
   k: new Set(), hit: new Set(), x: 0, y: 0, tx: 0, ty: 0, btn: {}, drag: { x: 0, y: 0 }, wheel: 0, touch: false,
   map: { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', Space: 'jump', ShiftLeft: 'hold', ShiftRight: 'hold', KeyE: 'act', Enter: 'act', KeyX: 'limp', KeyF: 'cam', KeyQ: 'spec' },
   init() {
-    addEventListener('keydown', e => { if (e.target.closest?.('input,select')) return; const a = this.map[e.code]; if (a && Game.state === 'play') { e.preventDefault(); if (!this.k.has(a)) this.hit.add(a); this.k.add(a); } if (!e.repeat) Game.key(e); });
+    addEventListener('keydown', e => { if (e.target.closest?.('input,select')) return; const a = this.map[e.code]; if (a && (Game.state === 'play' || Game.state === 'flat')) { e.preventDefault(); if (!this.k.has(a)) this.hit.add(a); this.k.add(a); } if (!e.repeat) Game.key(e); });
     addEventListener('keyup', e => { const a = this.map[e.code]; if (a) this.k.delete(a); }); addEventListener('blur', () => { this.k.clear(); this.btn = {}; Game.blur(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) Game.blur(); Snd.tab(document.hidden); });
     this.noZoom(); const c = Gfx.canvas; let id = null, px = 0, py = 0; const pts = new Map(); let pd = 0;
     c.addEventListener('pointerdown', e => { this.setTouch(e.pointerType === 'touch'); pts.set(e.pointerId, [e.clientX, e.clientY]); if (id === null) { id = e.pointerId; px = e.clientX; py = e.clientY; } Game.pointer('down', e); try { c.setPointerCapture(e.pointerId); } catch (_) { } });
