@@ -1,0 +1,29 @@
+'use strict';
+// Движения зверей: каждая функция ставит шарниры по времени t
+const Beast = {
+  bear(root) { return new Rig(Mdl.bearDef, Mdl.bear(), root); }, goat(root) { return new Rig(Mdl.goatDef, Mdl.goat(), root); }, cow(root) { return new Rig(Mdl.cowDef, Mdl.cow(), root); },
+  yeti(root) { const r = new Rig(Mdl.yetiDef, Mdl.yeti(), root); r.scarf = new THREE.Mesh(Mdl.yetiScarf(), Mat.obj); r.scarf.castShadow = true; r.scarf.matrixAutoUpdate = false; root.add(r.scarf); const u = r.update.bind(r), d = r.dispose.bind(r); r.update = () => { u(); r.scarf.visible = r.vis; r.scarf.matrix.copy(r.sk.m[0]); r.scarf.matrixWorldNeedsUpdate = true; }; r.dispose = () => { d(); r.scarf.removeFromParent(); }; return r; },
+  penguin(root, k) { return new Rig(Mdl.pengDef, Mdl.penguin(k), root); }, marmot(root) { return new Rig(Mdl.marmotDef, Mdl.marmot(), root); },
+
+  bearRun(R, ph) { // галоп: передние и задние лапы парами
+    const r = R.r, s = Math.sin(ph), c = Math.cos(ph); r.body.set(.16 * s, 0, 0); R.p.body.set(0, .16 * Math.max(0, c), 0); r.head.set(-.2 * s - .05, 0, 0); r.jaw.set(.32 + .2 * c, 0, 0);
+    r.fl.set(-.85 * s - .1, 0, 0); r.fr.set(-.85 * Math.sin(ph + .5) - .1, 0, 0); r.bl.set(.9 * s, 0, 0); r.br.set(.9 * Math.sin(ph + .5), 0, 0); r.fl2.set(Math.max(0, c) * 1.0, 0, 0); r.fr2.set(Math.max(0, Math.cos(ph + .5)) * 1.0, 0, 0); r.bl2.set(Math.max(0, -c) * 1.0, 0, 0); r.br2.set(Math.max(0, -Math.cos(ph + .5)) * 1.0, 0, 0); R.p.brow.set(0, -.02, 0);
+  },
+  bearStand(R, t, o = {}) { // стоит на задних лапах; hug 0..1 — обнимает, slap 0..1 — замах
+    const r = R.r, h = o.hug || 0, k = o.slap || 0, u = o.up ?? 1; r.body.set(-1.22 * u, 0, .04 * Math.sin(t * 3)); R.p.body.set(0, .42 * u, .1 * u); r.head.set(1.08 * u + .08 * Math.sin(t * 2.2), .15 * Math.sin(t * 1.3), 0); r.jaw.set(.08 + (o.roar || 0) * .55, 0, 0);
+    r.fl.set(-.15 * u + h * .1 + .1 * Math.sin(t * 4), 0, (.75 - h * 1.02) * u); r.fr.set(-.15 * u + h * .1 - k * 1.2 + .1 * Math.cos(t * 4), 0, -(.75 - h * 1.02) * u + k * .3); r.fl2.set(-.15 * h, 0, -.6 * h); r.fr2.set(-.15 * h, 0, .6 * h); r.bl.set(1.12 * u, 0, .1); r.br.set(1.12 * u, 0, -.1); r.bl2.set(.05, 0, 0); r.br2.set(.05, 0, 0); R.p.brow.set(0, o.kind ? .05 : -.015, 0);
+  },
+  bearSleep(R, t) { const r = R.r, b = Math.sin(t * 1.6); r.body.set(0, 0, 0); R.p.body.set(0, -.55 + .04 * b, 0); R.s.body.set(1 + .02 * b, 1 + .03 * b, 1); r.head.set(.35 + .03 * b, .5, 0); r.jaw.set(.05 + .07 * Math.max(0, b), 0, 0); for (const k of ['fl', 'fr']) r[k].set(-1.35, 0, 0); for (const k of ['bl', 'br']) r[k].set(1.2, 0, 0); },
+  goatIdle(R, t) { const r = R.r; r.body.set(0, 0, 0); R.p.body.set(0, 0, 0); r.head.set(.1 * Math.sin(t * 1.4), .4 * Math.sin(t * .6), 0); r.jaw.set(.12 + .12 * Math.sin(t * 9), .12 * Math.sin(t * 7), 0); for (const k of ['fl', 'fr', 'bl', 'br']) r[k].set(0, 0, 0); r.tail.set(0, 0, .5 * Math.sin(t * 8)); },
+  goatRun(R, ph, ram = 1) { const r = R.r, s = Math.sin(ph); r.body.set(.12 * s, 0, 0); R.p.body.set(0, .1 * Math.abs(s), 0); r.head.set(.85 * ram - .1 * s, 0, 0); r.jaw.set(.1, 0, 0); r.fl.set(-.9 * s, 0, 0); r.fr.set(-.9 * Math.sin(ph + .6), 0, 0); r.bl.set(.9 * s, 0, 0); r.br.set(.9 * Math.sin(ph + .6), 0, 0); },
+  cowIdle(R, t, moo = 0) { const r = R.r; r.head.set(-.35 * moo + .06 * Math.sin(t * 1.1), .25 * Math.sin(t * .5), 0); r.jaw.set(.1 + .1 * Math.sin(t * 6) + moo * .5, .15 * Math.sin(t * 6), 0); r.tail.set(0, 0, .35 * Math.sin(t * 2.3)); r.bell.set(0, 0, .25 * Math.sin(t * 3)); },
+  cowWalk(R, ph) { this.cowIdle(R, ph * .4); const r = R.r; r.fl.set(.4 * Math.sin(ph), 0, 0); r.br.set(.4 * Math.sin(ph + .4), 0, 0); r.fr.set(-.4 * Math.sin(ph), 0, 0); r.bl.set(-.4 * Math.sin(ph + .4), 0, 0); r.body.set(0, 0, .03 * Math.sin(ph)); },
+  yeti_(R, t, o = {}) { const r = R.r, th = o.throw || 0, w = o.wave || 0; r.body.set(.04 * Math.sin(t * 1.7) + .25 * th, 0, .03 * Math.sin(t * 1.2)); r.head.set(.05 * Math.sin(t * 1.9), .25 * Math.sin(t * .8), 0); r.jaw.set(.1 + (o.talk || 0) * .4, 0, 0); r.al.set(.08 * Math.sin(t * 1.5), 0, .1 + w * 2.4); r.ar.set(-2.9 * (o.wind || 0) - th * 1.0, 0, -.1); r.al2.set(-.1, 0, w * (.5 * Math.sin(t * 9))); r.ar2.set(-.3 - (o.wind || 0) * .6, 0, 0); R.p.brow.set(0, o.sad ? .04 : .0, 0); },
+  yetiWalk(R, ph) { this.yeti_(R, ph); const r = R.r; r.ll.set(.55 * Math.sin(ph), 0, 0); r.lr.set(-.55 * Math.sin(ph), 0, 0); r.al.x = -.5 * Math.sin(ph); r.ar.x = .5 * Math.sin(ph); r.body.z = .08 * Math.sin(ph); },
+  pengIdle(R, t) { const r = R.r; r.body.set(0, 0, .04 * Math.sin(t * 2)); R.p.body.set(0, 0, 0); r.head.set(.1 * Math.sin(t * 1.3), .6 * Math.sin(t * .8), 0); r.wl.set(0, 0, .15 + .1 * Math.sin(t * 3)); r.wr.set(0, 0, -.15 - .1 * Math.sin(t * 3)); r.fl.set(0, 0, 0); r.fr.set(0, 0, 0); r.beak.set(0, 0, 0); },
+  pengWalk(R, ph) { const r = R.r, s = Math.sin(ph); r.body.set(0, .12 * s, .2 * s); R.p.body.set(0, .03 * Math.abs(s), 0); r.head.set(0, -.1 * s, -.16 * s); r.wl.set(0, 0, .6 + .3 * s); r.wr.set(0, 0, -.6 + .3 * s); r.fl.set(-.5 * Math.max(0, s), 0, 0); r.fr.set(-.5 * Math.max(0, -s), 0, 0); },
+  pengFlap(R, t, a = 1) { const r = R.r; r.body.set(0, 0, 0); r.head.set(-.3 * a, .5 * Math.sin(t * 13) * a, 0); r.wl.set(0, 0, 1.4 + 1.1 * Math.sin(t * 34)); r.wr.set(0, 0, -1.4 - 1.1 * Math.sin(t * 34)); r.fl.set(.6 * Math.sin(t * 20), 0, 0); r.fr.set(-.6 * Math.sin(t * 20), 0, 0); r.beak.set(.35 * a, 0, 0); },
+  pengSlide(R, t) { const r = R.r; r.body.set(0, 0, .06 * Math.sin(t * 9)); r.head.set(-1.05, .1 * Math.sin(t * 3), 0); r.wl.set(0, 0, 1.2 + .15 * Math.sin(t * 12)); r.wr.set(0, 0, -1.2 - .15 * Math.sin(t * 12)); r.fl.set(1.2, 0, 0); r.fr.set(1.2, 0, 0); },
+};
+// повернуть зверя: yaw + наклон по нормали
+const orient = (q, yaw, n, k = 1) => { q.setFromAxisAngle(UP, yaw); if (n) { T4.copy(UP).lerp(n, k).normalize(); TQ2.setFromUnitVectors(UP, T4); q.premultiply(TQ2); } return q; };

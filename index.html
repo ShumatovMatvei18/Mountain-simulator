@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mountain Simulator</title>
+<meta name="description" content="Смешная 3D-игра про гору на русском языке. Можно играть вместе на серверах, дружить по нику и соревноваться в таблице рекордов. Три роли и восемь карт, с инструктором или без. Парашютист прыгает с горы, крутит трюки в свободном падении, облетает птиц, самолёты, Санту и падающие звёзды. Лыжник едет до деревни, спускается по длинной чёрной трассе с лавинами, прыгает во фристайл-парке или летит с гигантского трамплина. Альпинист лезет на вершину с южной или с северной стороны. Полная озвучка, медведи, пингвины, бабушка Зина и тряпичная физика. Героям можно дать своё лицо: снять себя или выбрать фото. Работает с клавиатуры, мыши и на телефоне.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7fb4dc">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Игровое поле"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bone" viewBox="0 0 24 24"><path d="M6.6 3.2a3 3 0 0 0-2.9 3.9A3 3 0 0 0 5 12.6l1.6-.5 5.6 5.6-.5 1.6a3 3 0 0 0 5.6 1.3 3 3 0 0 0 3.6-3.6 3 3 0 0 0-1.3-5.6l-1.6.5-5.7-5.6.5-1.6a3 3 0 0 0-6.2-1.5Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7.1.8-5.3 4.9 1.5 7.1L12 17.8l-6.3 3.6 1.5-7.1L1.900 9.400 9 8.600Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m10 1.500-.6 3a8 8 0 0 0-2 1.200L4.500 4.700l-2 3.500 2.300 2a8 8 0 0 0 0 2.300v1.300l-2.300 2 2 3.500 2.900-1a8 8 0 0 0 2 1.200l.6 3h4l.6-3a8 8 0 0 0 2-1.200l2.900 1 2-3.500-2.300-2a8 8 0 0 0 0-3.600l2.300-2-2-3.500-2.900 1a8 8 0 0 0-2-1.200l-.6-3ZM12 8.300a3.700 3.700 0 1 1 0 7.400 3.700 3.700 0 0 1 0-7.400Z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.500 3.500h7L17.200 6H20a2 2 0 0 1 2 2v10.500a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.800ZM12 8.200a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2.600a2.400 2.400 0 1 1 0 4.800 2.400 2.400 0 0 1 0-4.800Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M10.600 4 3 12l7.600 8 2.200-2.100-4.200-4.400H21v-3H8.600l4.200-4.400Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-1.300 2.500h2.600v4l2.900 1.700-1.300 2.200-4.200-2.500Z"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="m12 2 7.500 7.500-2.100 2.100-3.900-3.900V17h-3V7.700l-3.900 3.900-2.100-2.100ZM5 19h14v3H5Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 2.500a1.500 1.500 0 0 1 1.500 1.500v6h.8V3a1.500 1.500 0 0 1 3 0v7h.8V4.500a1.500 1.500 0 0 1 3 0V14c0 5-2.500 8-7 8-3 0-4.700-1.300-6.200-3.800L2.200 14a1.500 1.500 0 0 1 2.500-1.700l2.800 3.200V4A1.500 1.500 0 0 1 9 2.500Z"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-5 5v-5H4a2 2 0 0 1-2-2V5c0-1.100.9-2 2-2Zm3 4v2.500h10V7Zm0 4.200v2.300h7v-2.300Z"/></symbol>
+  <symbol id="i-lie" viewBox="0 0 24 24"><path d="M5.500 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm4.500 1 7 .8 5 3.700-1.500 2.200-4.300-2.200-6.200.5Zm-6 8h16v2H4Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.300A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.300C22 15 12 21 12 21Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2h2.500v2H20l-3 4.500 3 4.500H7.500V22H5Z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M10.800 2h2.400v3l2-1.600 1.400 1.900-3.400 2.600v2.600l2.300-1.300.5-4.200 2.400.3-.3 2.500 2.700-1.500 1.200 2-2.700 1.600 2.300 1-1 2.200-3.900-1.700L14.400 12l2.300 1.300 3.900-1.700 1 2.200-2.300 1 2.700 1.600-1.200 2-2.700-1.500.3 2.500-2.400.3-.5-4.200-2.300-1.300v2.600l3.400 2.600-1.400 1.900-2-1.600v3h-2.400v-3l-2 1.600-1.400-1.900 3.400-2.600v-2.600l-2.300 1.300-.5 4.200-2.400-.3.3-2.500-2.700 1.500-1.200-2 2.700-1.600-2.300-1 1-2.200 3.900 1.700L9.600 12l-2.300-1.300-3.900 1.700-1-2.200 2.300-1L2 7.600l1.200-2 2.700 1.500-.3-2.500 2.400-.3.500 4.200 2.300 1.300V7.200L7.400 4.600l1.400-1.900 2 1.600Z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8.500h11.500a2 2 0 1 0-2-2H9a4.500 4.500 0 1 1 4.500 4.500H2Zm0 4h17a3.500 3.500 0 1 1-3.500 3.500H18a1 1 0 1 0 1-1H2Zm0 4h8a3 3 0 1 1-3 3h2.500a.5.500 0 1 0 .5-.5H2Z"/></symbol>
+  <symbol id="i-rock" viewBox="0 0 24 24"><path d="m8 3 8-1 6 7-1.500 9L14 22H6l-4.500-6.500L3 7Zm1.500 3L5.300 8.600 4.600 13l4-2.600Z"/></symbol>
+  <symbol id="i-bear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.500 3A3.500 3.500 0 0 1 9 5.200a10 10 0 0 1 6 0A3.500 3.500 0 1 1 20.300 9 9 9 0 1 1 3.700 9 3.500 3.500 0 0 1 5.500 3ZM8.500 10a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600Zm7 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600ZM12 13.500c-1.900 0-3.200 1.200-3.200 2.700S10.200 19 12 19s3.200-1.200 3.200-2.800-1.300-2.700-3.200-2.700Z"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><path d="M3 2h18l-2 4-1.200 9-1.900-8-2.200 15L11 8l-1.700 8.500L7.600 7 6 12 5 6Z"/></symbol>
+  <symbol id="i-goat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.200 7.300C11.100 3.700 8.300 1 3.800 1.300c2.900 1.300 4.300 3.300 4.500 6.300-.5.300-.8.700-1 1.200C5 8.300 2.700 9.200 1.200 11.600c2 1.100 4.300 1 6.300-.1.200 2 .9 3.900 1.600 5.700.3 1.300 1 2 1.500 2.500L12 23.200l1.400-3.500c.5-.5 1.200-1.200 1.500-2.500.7-1.800 1.400-3.700 1.600-5.700 2 1.100 4.300 1.200 6.300.1-1.500-2.400-3.800-3.300-6.100-2.800-.2-.5-.5-.9-1-1.200.2-3 1.600-5 4.500-6.300-4.500-.3-7.300 2.400-7.400 6ZM9.800 10.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Zm4.400 0a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Zm-3.300 6.300h2.200L12 17.800Z"/></symbol>
+<symbol id="i-yeti" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.600c5 0 8.200 3.500 8.200 8.300l1.600 3-2 .2 1.200 3.500-2.300-.4.300 3.500-2.500-1.300-.9 3.400-2-2L12 22.600l-1.600-2.800-2 2-.9-3.400L5 19.700l.3-3.500-2.300.4 1.200-3.500-2-.2 1.600-3c0-4.800 3.200-8.300 8.200-8.300Zm0 4.600c-3.200 0-4.900 1.900-4.900 4.700 0 3.300 2.100 5.600 4.900 5.600s4.900-2.300 4.900-5.600c0-2.800-1.700-4.700-4.900-4.700ZM9.900 9a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Zm4.200 0a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Zm-4.700 4h5.200l-1 1.900-.9-1h-1.400l-.9 1Z"/></symbol>
+  <symbol id="i-mug" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 7h14v2h1.500a3.500 3.500 0 0 1 0 7H17a6 6 0 0 1-6 5H9a6 6 0 0 1-6-6Zm14 4.500v2h1.500a1 1 0 0 0 0-2ZM7 1.500h2V5H7Zm4 0h2V5h-2Z"/></symbol>
+  <symbol id="i-umb" viewBox="0 0 24 24"><path d="M10.800 1.500h2.400v1.600A9.500 9.500 0 0 1 22 12.500c-2-2-4.300-2-6 0-1-1.200-2-1.700-2.800-1.700V19a3.300 3.300 0 0 1-6.600 0H9a.9.900 0 0 0 1.800 0v-8.200c-.8 0-1.800.5-2.800 1.700-1.700-2-4-2-6 0a9.500 9.500 0 0 1 8.800-9.400Z"/></symbol>
+  <symbol id="i-spike" viewBox="0 0 24 24"><path d="M4 4h16v6h-1.500L17 19l-2-9h-2l-1.500 11L10 10H8l-1.500 8L5 10H4Z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.500c1.500 1.600 2 3.400 1.700 5.300 1.600-1.200 3.400-1.500 5.500-.9-.6 2.100-1.800 3.500-3.600 4.200 1.900.6 3.200 1.900 3.900 4-2.100.7-4 .4-5.600-.7.4 2-.1 3.700-1.900 5.600-1.800-1.900-2.300-3.600-1.900-5.600-1.600 1.100-3.500 1.400-5.600.7.7-2.100 2-3.400 3.900-4C6.600 9.400 5.400 8 4.800 5.900c2.100-.6 3.900-.3 5.500.9-.3-1.900.2-3.700 1.700-5.300Zm0 6.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600Zm-.9 11.300h1.800V23h-1.800Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 1.500 8.500 3v6.700c0 5.300-3.500 9.500-8.500 11.300-5-1.800-8.500-6-8.500-11.300V4.500Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2.6 22.4 21H1.6z" fill="currentColor"/><path d="M12 9v5.4M12 17.2v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol><symbol id="i-chute" viewBox="0 0 24 24"><path d="M2 11C2 5.6 6.5 2 12 2s10 3.6 10 9c-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0z" fill="currentColor"/><path d="M3 11.5 11 20M21 11.5 13 20M8 11.5l3.4 8M16 11.5l-3.4 8" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="12" cy="20.6" r="2" fill="currentColor"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 21V7.500L4.900 10.600 3 8.700 9.500 2.200 11 3.700V21ZM16 3v13.500l3.100-3.100 1.900 1.900-6.500 6.500-1.500-1.500V3Z" fill="currentColor"/></symbol><symbol id="i-spin" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 1 0 20 13.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M21.6 3.4 21 10.6l-6.6-2.4z" fill="currentColor"/></symbol><symbol id="i-ask" viewBox="0 0 24 24"><path d="M10 2h4.500l-1 13h-2.500Zm2.200 15a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5Z"/></symbol>
+</svg>
+
+<div id="ui">
+  <div id="subs" aria-live="polite"></div>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="pops" aria-hidden="true"></div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="hurt"></div>
+
+  <section id="hud" hidden></section>
+  <div id="touch" hidden></div>
+
+  <div id="live-msg" class="plate" role="status" hidden><p></p></div>
+  <div id="net-msg" class="plate" role="status" hidden><p></p></div>
+  <div id="adm" hidden><button class="btn" id="adm-o">Админ</button><button class="btn" id="adm-f">Полёт</button><button class="btn" id="adm-u" aria-label="Выше">↑</button><button class="btn" id="adm-d" aria-label="Ниже">↓</button></div>
+  <section id="menu" class="screen" hidden></section>
+  <section id="panel" class="screen" hidden></section>
+  <section id="load" class="screen">
+    <div class="load-in">
+      <h1 class="logo"><span>Mountain</span><span>Simulator</span></h1>
+      <div class="bar"><i id="load-bar"></i></div>
+      <p id="load-msg">Будим гору. Осторожно.</p>
+    </div>
+  </section>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script src="lib/firebase-database-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/models.js"></script>
+<script src="js/doll.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/beasts.js"></script>
+<script src="js/terrain-data.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/ski-world.js"></script>
+<script src="js/ski-ents.js"></script>
+<script src="js/ski.js"></script>
+<script src="js/ski-more.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/daytime.js"></script>
+<script src="js/climb-world.js"></script>
+<script src="js/climb.js"></script>
+<script src="js/climb-ents.js"></script>
+<script src="js/climb-plan.js"></script>
+<script src="js/climb-north.js"></script>
+<script src="js/fly-models.js"></script>
+<script src="js/fly-world.js"></script>
+<script src="js/fly-ents.js"></script>
+<script src="js/fly.js"></script>
+<script src="js/dance.js"></script>
+<script src="js/face.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/live.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/crew.js"></script>
+<script src="js/fb.js"></script>
+<script src="js/net.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
