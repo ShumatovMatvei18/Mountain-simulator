@@ -82,7 +82,7 @@
       ".read": true,
       "$d": {
         ".write": "auth != null && root.child('secret').exists() && root.child('admins').child(auth.uid).val() === root.child('secret').val()",
-        ".validate": "($d === 'now' || $d === 'spawn') && newData.isString() && newData.val().length < 30000"
+        ".validate": "newData.isString() && ((($d === 'now' || $d === 'spawn') && newData.val().length < 30000) || ($d === 'banner' && newData.val().length < 150000 && newData.val().beginsWith('data:image/jpeg;base64,')))"
       }
     },
     "adm": {

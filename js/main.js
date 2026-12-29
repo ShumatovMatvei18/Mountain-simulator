@@ -6,7 +6,7 @@ const Game = {
   next: () => new Promise(r => setTimeout(r, 0)),
   async boot() {
     Save.load(); await MyFace.load(); UI.init(); this.test = this.q.has('test'); const s = Save.d.set; let q = this.q.has('q') ? +this.q.get('q') : s.q; if (!(q >= 0)) q = this.guess(); Gfx.wantPost = true; Gfx.init(document.getElementById('view'), q); Input.init(); if (matchMedia('(pointer: coarse)').matches) Input.setTouch(true); this.msg = 0; UI.loading(.08, this.msgs[0]); await Promise.all([document.fonts.load('40px "Dela Gothic One"', 'НЕ'), document.fonts.load('40px "Dela Gothic One"', 'Mo'), document.fonts.load('16px Rubik', 'Рr')]).catch(() => { });
-    Admin.init(); Net.init(); Live.init(); Snd.load(); const wake = () => { Snd.init(); }; for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, wake, { passive: true });
+    Admin.init(); Net.init(); Live.init(); Ad.init(); Snd.load(); const wake = () => { Snd.init(); }; for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, wake, { passive: true });
     const m = this.q.get('m'); if (m) await this.play(m); else { await this.menu(true); try { const q = (sessionStorage.getItem('ms-face') || '').split(' '); sessionStorage.removeItem('ms-face'); if (FROLE[q[0]] && Date.now() - q[1] < 120000) { FaceUI.open(q[0], () => UI.menuPanelOff()); FaceUI.home('Камера разрешена. Нажми «Сделать фото» ещё раз.'); } } catch (_) { } } if (!this.test) { this.last = performance.now(); requestAnimationFrame(t => this.loop(t)); } window.READY = true;
   },
   // какая картинка потянет: видеокарта и размер экрана

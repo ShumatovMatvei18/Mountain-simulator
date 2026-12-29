@@ -239,3 +239,4 @@ body:not(.touch) #adm { top: auto; bottom: calc(18px + var(--sb)); transform: no
 .n-f .btn { margin-top: 14px; width: 100%; } .a-r output { min-width: 58px; text-align: right; font: 700 18px/1 var(--txt); font-variant-numeric: tabular-nums; }
 @media (max-width: 350px) { .n-t button { font-size: 12.5px; padding: 6px 1px; } }
 @media (max-height: 480px) { body:has(#n-root) #subs { display: none; } }
+#a-ad { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 9px; background: #fdf6e6; } #a-adf { margin-top: 10px; grid-template-columns: 1fr 1fr; }
